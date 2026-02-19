@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अमृत आइसक्रीम पार्लर</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #fff0f3; margin: 0; padding: 0; text-align: center; }
+        .header { background: linear-gradient(45deg, #ff4d6d, #ff85a1); color: white; padding: 30px 10px; border-radius: 0 0 40px 40px; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3); }
+        
+        .container { padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        
+        .ice-card { 
+            background: white; border-radius: 25px; overflow: hidden; margin-bottom: 25px; width: 90%; max-width: 350px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 1px solid #ffe3e8;
+        }
+        .ice-img { width: 100%; height: 200px; object-fit: cover; }
+        .content { padding: 15px; }
+        h3 { margin: 10px 0; color: #5d4037; font-size: 22px; }
+        .price { font-size: 24px; color: #ff4d6d; font-weight: bold; margin-bottom: 15px; }
+        
+        .pay-btn { 
+            background: #ff4d6d; color: white; border: none; padding: 12px 30px; 
+            border-radius: 50px; font-size: 18px; font-weight: bold; width: 100%; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        /* QR Overlay */
+        #qrOverlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.97); z-index: 1000; justify-content: center; align-items: center; flex-direction: column; color: white;
+        }
+        .qr-box { background: white; padding: 15px; border-radius: 15px; margin: 15px 0; }
+        
+        .wa-btn { 
+            background: #25D366; color: white; border: none; padding: 18px; border-radius: 15px; 
+            font-size: 18px; font-weight: bold; text-decoration: none; width: 80%;
+            animation: pulse 1.5s infinite; display: block; box-shadow: 0 0 20px #25d366;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 style="margin:0;">🍦 अमृत पार्लर</h1>
+        <p style="margin:5px 0 0;">सबसे ताज़ा, सबसे मीठी!</p>
+    </div>
+
+    <div class="container">
+        <!-- चॉकलेट आइसक्रीम -->
+        <div class="ice-card">
+            <img src="https://images.unsplash.com" class="ice-img">
+            <div class="content">
+                <h3>चॉकलेट बेल्जियम</h3>
+                <div class="price">₹60</div>
+                <button class="pay-btn" onclick="openQR(60, 'चॉकलेट बेल्जियम')">ऑर्डर करें 🛒</button>
+            </div>
+        </div>
+
+        <!-- स्ट्रॉबेरी आइसक्रीम -->
+        <div class="ice-card">
+            <img src="https://images.unsplash.com" class="ice-img">
+            <div class="content">
+                <h3>स्ट्रॉबेरी डिलाइट</h3>
+                <div class="price">₹50</div>
+                <button class="pay-btn" onclick="openQR(50, 'स्ट्रॉबेरी डिलाइट')">ऑर्डर करें 🛒</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrOverlay">
+        <h2 style="color:#ffeb3b;">पेमेंट करें: ₹<span id="amountShow"></span></h2>
+        <div class="qr-box">
+            <img id="qrImage" src="" style="width: 200px; height: 200px;">
+        </div>
+        <p>1. ऊपर दिया QR स्कैन करें</p>
+        <p>2. फिर नीचे बटन दबाएं 👇</p>
+        <a id="waLink" href="#" class="wa-btn">✅ पेमेंट कर दिया</a>
+        <p onclick="closeQR()" style="margin-top:25px; color:#ff4d6d; cursor:pointer;">❌ वापस जाएं</p>
+    </div>
+
+    <script>
+        function openQR(amount, itemName) {
+            const upiId = "7610603744@ibl";
+            const myPhone = "7610603744"; 
+            const upiUrl = `upi://pay?pa=${upiId}&pn=AmritIceCream&am=${amount}&cu=INR`;
+            const qrApi = `https://api.qrserver.com{encodeURIComponent(upiUrl)}`;
+            const waUrl = `https://wa.me{myPhone}?text=${encodeURIComponent('नमस्ते! मैंने ₹' + amount + ' वाली "' + itemName + '" के लिए पेमेंट कर दिया है। 🍦')}`;
+
+            document.getElementById('qrImage').src = qrApi;
+            document.getElementById('amountShow').innerText = amount;
+            document.getElementById('waLink').href = waUrl;
+            document.getElementById('qrOverlay').style.display = 'flex';
+        }
+
+        function closeQR() {
+            document.getElementById('qrOverlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
